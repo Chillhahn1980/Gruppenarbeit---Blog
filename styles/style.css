@@ -2211,6 +2211,61 @@ body nav.mobile-bottom-nav img {
 
 @media screen and (max-width: 700px) {
 
+.site-footer {
+  --footer-row: 24px;          /* gemeinsame Höhe für Textzeile und Icons */
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;           /* Icons rutschen nie nach unten */
+  justify-content: space-between;
+  align-items: flex-end;       /* beide Seiten schliessen unten bündig ab */
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.footer__left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: var(--footer-row);
+}
+
+/* Standardabstände entfernen, sie verschieben sonst die Grundlinie */
+.footer__left * {
+  margin: 0;
+  padding: 0;
+}
+
+/* Copyright-Zeile: © und Text mittig zueinander */
+.footer__left > :last-child {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: var(--footer-row);
+  white-space: nowrap;
+}
+
+/* Klasse an deinen Icon-Container anpassen */
+.footer__social {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: var(--footer-row);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex-shrink: 0;
+}
+
+.footer__social a {
+  display: flex;
+}
+
+.footer__social :is(img, svg) {
+  display: block;
+  width: var(--footer-row);
+  height: var(--footer-row);
+}
+
     /* GRÜNER FOOTER */
 
     .site-footer {

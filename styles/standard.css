@@ -5,3 +5,119 @@
     padding: 0;
 }
 
+
+/* ---------- Mobiler Footer: Links links, Icons rechts unten ---------- */
+@media (max-width: 860px) {
+  .site-footer .footer__container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;              /* Umbruch nur bei Platzmangel */
+    justify-content: space-between;
+    align-items: flex-end;        /* Icons auf Höhe der ©-Zeile */
+    gap: 12px;
+    width: 100%;
+    padding: 0 20px;
+  }
+
+  .site-footer .footer__left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin: 0;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  .site-footer .footer__left a,
+  .site-footer .footer__left span {
+    margin: 0;
+    font-size: inherit;
+  }
+
+  .site-footer .footer__social {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    width: auto;
+    margin: 0 0 0 auto;           /* bleibt rechts, auch nach Umbruch */
+  }
+
+  .site-footer .footer__social img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+}
+
+.site-footer {
+  --footer-row: 24px;          /* gemeinsame Höhe für Textzeile und Icons */
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;           /* Icons rutschen nie nach unten */
+  justify-content: space-between;
+  align-items: flex-end;       /* beide Seiten schliessen unten bündig ab */
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.footer__left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: var(--footer-row);
+}
+
+/* Standardabstände entfernen, sie verschieben sonst die Grundlinie */
+.footer__left * {
+  margin: 0;
+  padding: 0;
+}
+
+/* Copyright-Zeile: © und Text mittig zueinander */
+.footer__left > :last-child {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: var(--footer-row);
+  white-space: nowrap;
+}
+
+/* Klasse an deinen Icon-Container anpassen */
+.footer__social {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: var(--footer-row);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex-shrink: 0;
+}
+
+.footer__social a {
+  display: flex;
+}
+
+/* ---------- Grosse Bildschirme: Footer-Links nebeneinander ---------- */
+@media (min-width: 861px) {
+  .site-footer .footer__container {
+    display: flex;
+    justify-content: space-between;   /* Links links, Icons rechts */
+    align-items: center;
+    width: 100%;
+  }
+
+  .site-footer .footer__left {
+    flex-direction: row;              /* nebeneinander statt untereinander */
+    align-items: center;
+    gap: 2rem;                        /* Abstand zwischen den Einträgen */
+    white-space: nowrap;
+  }
+}
+@media (max-width: 860px) {
+  .blog-footer { margin-bottom: 70px; }  /* Höhe deiner Navigation */
+}
