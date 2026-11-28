@@ -762,25 +762,7 @@ main.seite { overflow-x: hidden; }
 
   .seite .kopf-text { flex: none; width: 100%; }
 
-  .seite .autor {
-    flex: none;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 90px 1fr;
-    column-gap: 16px;
-    align-items: center;
-    text-align: left;
-  }
-
-  .seite .autor-bild,
-  .seite .autor img {
-    width: 90px;
-    height: 90px;
-    grid-row: 1 / span 3;
-    margin: 0;
-  }
-
-  .seite .autor-text { grid-column: 2; }
+  /*.seite .autor-text { grid-column: 2; }*/
 
   /* Zwei Spalten untereinander */
   .seite .zwei-spalten {
@@ -815,14 +797,10 @@ main.seite { overflow-x: hidden; }
 
   .seite .meta { gap: 8px 14px; font-size: 14px; }
 
-  /* Autorenkarte: wieder gestapelt und zentriert */
-  .seite .autor {
-    display: block;
-    text-align: center;
-  }
 
-  .seite .autor-bild,
-  .seite .autor img { margin: 0 auto 8px; width: 110px; height: 110px; }
+
+
+
 
   .seite .abschnitt { margin: 25px 0; }
 
@@ -838,4 +816,27 @@ main.seite { overflow-x: hidden; }
 /* ---------- Sehr kleine Handys (bis 380px) ---------- */
 @media (max-width: 380px) {
   .seite .share-arrow { display: none; }
+}
+
+/* ---------- Autorenkarte: bis 1024px immer gestapelt und zentriert ---------- */
+@media (max-width: 1024px) {
+  .seite .autor {
+    display: block;
+    text-align: center;
+  }
+
+  .seite .autor-bild,
+  .seite .autor img {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 8px;
+  }
+}
+
+/* Sobald der Kopf einspaltig wird: Karte über die volle Breite */
+@media (max-width: 800px) {
+  .seite .autor {
+    flex: none;
+    width: 100%;
+  }
 }
